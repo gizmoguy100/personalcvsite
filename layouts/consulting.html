@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="consulting">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{ with .Params.practical }}
+  <section class="group" id="practical" aria-labelledby="practical-title">
+    <h2 id="practical-title">Practical details</h2>
+    <dl class="props">
+      {{ range . }}
+      <div>
+        <dt>{{ .label }}</dt>
+        <dd>{{ if .url }}<a href="{{ .url }}">{{ .value }}</a>{{ else }}{{ .value }}{{ end }}</dd>
+      </div>
+      {{ end }}
+    </dl>
+  </section>
+  {{ end }}
+</article>
+{{ end }}

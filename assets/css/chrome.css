@@ -220,6 +220,11 @@
   margin-bottom: 12px;
 }
 
+.prose ul + p,
+.prose ol + p {
+  margin-top: 12px;
+}
+
 /* ---------- Code (project write-ups) ---------- */
 .prose code {
   padding: 0 3px;
@@ -349,7 +354,7 @@
 .tiles {
   display: grid;
   clear: both;
-  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   margin: 14px 0 20px;
   padding: 0;

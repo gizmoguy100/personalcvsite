@@ -1,0 +1,13 @@
+{{- $out := slice -}}
+{{- with .Params.subtitle }}{{ $out = $out | append . }}{{ end -}}
+{{- with partial "md-body.html" . }}{{ $out = $out | append . }}{{ end -}}
+{{- $rows := slice -}}
+{{- range .Params.practical -}}
+  {{- if .url -}}
+    {{- $rows = $rows | append (printf "- **%s**: [%s](%s)" .label .value .url) -}}
+  {{- else -}}
+    {{- $rows = $rows | append (printf "- **%s**: %s" .label .value) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $rows }}{{ $out = $out | append (printf "## Practical details\n\n%s" (delimit . "\n")) }}{{ end -}}
+{{- delimit $out "\n\n" | safeHTML -}}

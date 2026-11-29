@@ -29,7 +29,7 @@ hugo --gc --minify
 ## Structure
 
 ```
-content/            Home, CV, About, Projects
+content/            Home, CV, About, Projects, AI Consulting
 layouts/            baseof, home, page, cv, projects, project, 404 + partials
 assets/css/         tokens.css → chrome.css → pages.css (concatenated)
 assets/img/         headshot.jpg and project photos (sources for Hugo image processing)
@@ -48,6 +48,10 @@ scripts/make-og.py  regenerates static/og.png
   Interests come from `params.interests` in `hugo.yaml`.
 - **About** — `content/about.md`, plus the "System Properties" box in
   `layouts/page.html`.
+- **AI Consulting** — `content/consulting.md` with `layout: consulting`. The body
+  is normal Markdown; the "Practical details" box comes from the `practical` list
+  in front matter. The home tile and contact row are in `layouts/home.html`, and
+  the task pane entry is in `layouts/_partials/taskpane.html`.
 - **Projects** — the section landing page is `content/projects/_index.md`
   (`layout: projects`). Add each project as `content/projects/<slug>.md` with
   `layout: project`; the cards and Properties box read `title`, `description`,

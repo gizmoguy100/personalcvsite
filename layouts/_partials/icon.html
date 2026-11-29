@@ -32,6 +32,10 @@
   {{- else if eq $name "folder" -}}
   <path d="M1.5 4h4l1.5 1.5h7.5v8H1.5z" fill="#e7c977" stroke="#8a7434"/>
   <path d="M1.5 6.2h13" stroke="#c9a94f"/>
+  {{- else if eq $name "ai" -}}
+  <path d="M1.5 3.5h13v8h-6.5L4 14.5v-3H1.5z" fill="#ece9d8" stroke="#4f6536" stroke-linejoin="round"/>
+  <path d="M8 4.9l.6 1.7 1.7.6-1.7.6L8 9.5l-.6-1.7-1.7-.6 1.7-.6z" fill="#e7c977" stroke="#8a7434" stroke-width=".4" stroke-linejoin="round"/>
+  <path d="M10.7 10h2.1" stroke="#7d9060" stroke-width="1" stroke-linecap="round"/>
   {{- else if eq $name "warning" -}}
   <path d="M8 1.5l7 13H1z" fill="#f3d065" stroke="#8a7434" stroke-linejoin="round"/>
   <path d="M8 5.5v5" stroke="#3b2f10" stroke-width="1.4"/>

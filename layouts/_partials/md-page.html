@@ -22,6 +22,8 @@
   {{- with $pages }}{{ $blocks = $blocks | append (printf "## Pages\n\n%s" (delimit . "\n")) }}{{ end -}}
 {{- else if eq .Layout "cv" -}}
   {{- $blocks = $blocks | append (partial "md-cv.html" .) -}}
+{{- else if eq .Layout "consulting" -}}
+  {{- $blocks = $blocks | append (partial "md-consulting.html" .) -}}
 {{- else if eq .Layout "page" -}}
   {{- with $body }}{{ $blocks = $blocks | append . }}{{ end -}}
   {{- $props := slice

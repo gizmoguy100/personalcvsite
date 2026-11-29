@@ -1,6 +1,7 @@
 {{- $cv := "cv/" | relURL -}}
 {{- $about := "about/" | relURL -}}
 {{- $projects := "projects/" | relURL -}}
+{{- $consulting := "consulting/" | relURL -}}
 {{- $contact := cond .IsHome "#contact" (printf "%s#contact" site.Home.RelPermalink) -}}
 <aside class="taskpane" aria-label="Site navigation">
   <section class="pane-section">
@@ -16,6 +17,12 @@
         <a href="{{ $projects }}"{{ if eq .RelPermalink $projects }} aria-current="page"{{ else if eq .Section "projects" }} aria-current="true"{{ end }}>
           {{ partial "icon.html" (dict "name" "camera" "size" 16) }}
           <span>Projects</span>
+        </a>
+      </li>
+      <li>
+        <a href="{{ $consulting }}"{{ if eq .RelPermalink $consulting }} aria-current="page"{{ end }}>
+          {{ partial "icon.html" (dict "name" "ai" "size" 16) }}
+          <span>AI Consulting</span>
         </a>
       </li>
       <li>

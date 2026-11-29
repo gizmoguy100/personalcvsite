@@ -21,6 +21,12 @@
         </a>
       </li>
       <li>
+        <a class="tile" href="{{ "consulting/" | relURL }}">
+          {{ partial "icon.html" (dict "name" "ai" "size" 32) }}
+          <span>AI Consulting</span>
+        </a>
+      </li>
+      <li>
         <a class="tile" href="{{ "about/" | relURL }}">
           {{ partial "icon.html" (dict "name" "about" "size" 32) }}
           <span>About</span>
@@ -51,6 +57,10 @@
       <div>
         <dt>GitHub</dt>
         <dd><a href="{{ site.Params.github }}" rel="me noopener">gizmoguy100</a></dd>
+      </div>
+      <div>
+        <dt>Availability</dt>
+        <dd><a href="{{ "consulting/" | relURL }}">AI consulting — website builds and agentic development</a></dd>
       </div>
       <div>
         <dt>Location</dt>
