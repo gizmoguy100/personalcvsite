@@ -1,0 +1,36 @@
+{{- $image := resources.Get "dac/slot4.webp" -}}
+{{- $model := resources.Get "dac/slot4.glb" | fingerprint -}}
+{{- $three := resources.Get "dac/three.min.js" | fingerprint -}}
+{{- $script := resources.Get "dac/viewer.js" | fingerprint -}}
+<figure id="slot4" class="dac" data-model="{{ $model.RelPermalink }}" data-three="{{ $three.RelPermalink }}">
+  <a href="{{ $image.RelPermalink }}"><img src="{{ $image.RelPermalink }}" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="Spaceagon with USB IN connected and the DAC seated in J4. The underside shows SDA on pin 4 and SCL on pin 5; pins 15 and 16 supply 3.3 V on the other face."></a>
+  <div class="dac-tools">
+    <button type="button" data-load hidden>Explore in 3D ({{ printf "%.1f" (div (float (len $model.Content)) 1000000) }} MB)</button>
+    <a href="{{ $image.RelPermalink }}" target="_blank" rel="noopener">Full-size diagram</a>
+  </div>
+  <div class="dac-interactive" hidden>
+    <canvas tabindex="0" aria-label="Spaceagon and DAC. Drag or use arrow keys to rotate. Use plus or minus to zoom."></canvas>
+    <div class="dac-tools">
+      <button type="button" data-view="wide">Whole badge</button>
+      <button type="button" data-view="socket">Seated</button>
+      <button type="button" data-view="pins">Underside</button>
+      <button type="button" data-view="route">Trace I²C</button>
+      <label><input type="checkbox" name="cut" checked> Cutaway</label>
+      <label><input type="checkbox" name="out"> Withdraw plug</label>
+    </div>
+    <p data-hint></p>
+    Drag to rotate. Pinch or scroll to zoom.
+  </div>
+  <span role="status"></span>
+  <figcaption>
+    Pins 4 and 5 are on the <b>underside</b> of the plug’s circuit board.
+    In this illustration, two plated holes (vias) carry the signals through the board to the EEPROM on top.
+    I haven’t verified the chip position or routing inside this plug.
+    The contact colours identify signals: <b>SDA (4)</b> in cyan, <b>SCL (5)</b> in pink,
+    <b>3.3 V (15, 16)</b> in orange and <b>ground</b> in silver.
+    Model based on <a href="https://github.com/emfcamp/badge-2024-hardware">EMF’s board designs</a>,
+    <a href="https://members.snia.org/document/dl/25892">SFF-8432</a> and
+    <a href="https://members.snia.org/document/dl/26891">SFF-8071</a>.
+  </figcaption>
+</figure>
+<script type="module" src="{{ $script.RelPermalink }}"></script>

@@ -1,0 +1,29 @@
+{{- $speaker := .Get 1 | default "Alex" -}}
+{{- $app := .Get 3 | default "OpenCode" -}}
+{{- $model := .Get 2 -}}
+{{- if eq $app "OpenCode" -}}
+  {{- $model = $model | default "OpenAI GPT-6.3 Astra" -}}
+{{- end -}}
+{{- $messages := split (replaceRE `\n(?:[ \t]*\n)+` "\n\n" (strings.TrimSpace .Inner)) "\n\n" -}}
+<figure class="opencode-chat">
+  <figcaption>
+    <span class="opencode-chat-identity">
+      <span class="opencode-chat-app">{{ $app }}</span>
+      {{- with $model }} <span>{{ . }}</span>{{ end }}
+    </span>
+    <span class="opencode-chat-topic">{{ .Get 0 }}</span>
+  </figcaption>
+  <div class="opencode-chat-messages">
+    {{ range $messages -}}
+      {{- $side := "assistant" -}}
+      {{- if strings.HasPrefix . (printf "> **%s**" $speaker) -}}
+        {{- $side = "user" -}}
+      {{- end -}}
+      {{- /* Keep straight quotes in excerpts where Goldmark would curl them. */ -}}
+      {{- $quote := replace (replace . "'" "&#39;") "\"" "&#34;" -}}
+      <div class="opencode-message opencode-message--{{ $side }}">
+        {{ $.Page.RenderString (dict "display" "block") $quote }}
+      </div>
+    {{ end -}}
+  </div>
+</figure>

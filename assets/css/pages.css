@@ -326,6 +326,126 @@
   }
 }
 
+.dac { margin: 1.25rem 0; font-size: .92rem; }
+.dac img, .dac canvas { display: block; width: 100%; height: auto; }
+.dac canvas { height: clamp(260px, 46vh, 480px); }
+.dac-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .8rem; margin: .65rem 0; }
+.dac-tools button { padding: .4rem .6rem; cursor: pointer; }
+.dac figcaption { margin-top: .65rem; }
+@media print { .dac-tools, .dac-interactive { display: none; } }
+
+/* ---------- Project transcript excerpts ---------- */
+.opencode-chat {
+  margin: 20px 0 24px;
+  overflow: hidden;
+  color: #ebf0f4;
+  background: #151f25;
+  border: 1px solid #46565f;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.opencode-chat figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 9px 12px;
+  color: #d1dbe2;
+  background: #202c33;
+  border-bottom: 1px solid #46565f;
+  font-size: 0.85rem;
+}
+
+.opencode-chat-identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.opencode-chat-app {
+  color: #c2e6a9;
+  font-family: Consolas, "Lucida Console", "DejaVu Sans Mono", monospace;
+  font-weight: 700;
+}
+
+.opencode-chat-topic {
+  color: #bfcbd2;
+}
+
+.opencode-chat-messages {
+  display: grid;
+  gap: 9px;
+  padding: clamp(9px, 2vw, 16px);
+}
+
+.opencode-message {
+  justify-self: start;
+  min-width: 0;
+  max-width: min(94%, 58ch);
+}
+
+.opencode-message--user {
+  justify-self: end;
+}
+
+.prose .opencode-chat blockquote {
+  margin: 0;
+  padding: 8px 12px;
+  color: inherit;
+  background: #25343b;
+  border: 1px solid #42545d;
+  border-radius: 3px 12px 12px;
+  box-shadow: none;
+}
+
+.prose .opencode-message--user blockquote {
+  background: #244565;
+  border-color: #4d7096;
+  border-radius: 12px 3px 12px 12px;
+}
+
+.prose .opencode-chat blockquote strong {
+  color: inherit;
+}
+
+.prose .opencode-chat blockquote :is(ul, ol) {
+  padding-inline-start: 1.2em;
+}
+
+.prose .opencode-chat blockquote > p:first-child {
+  margin-bottom: 4px;
+  color: #c2e6a9;
+  font-size: 0.83em;
+}
+
+.prose .opencode-message--user blockquote > p:first-child {
+  color: #d2e7ff;
+}
+
+.prose .opencode-chat a {
+  color: #d2e7ff;
+}
+
+@media print {
+  .opencode-chat,
+  .opencode-chat figcaption,
+  .opencode-chat-topic,
+  .prose .opencode-chat blockquote,
+  .prose .opencode-message--user blockquote,
+  .prose .opencode-chat blockquote > p:first-child,
+  .prose .opencode-message--user blockquote > p:first-child,
+  .opencode-chat-app,
+  .prose .opencode-chat a {
+    color: #000;
+    background: #fff;
+  }
+
+  .prose .opencode-chat blockquote {
+    break-inside: avoid;
+  }
+}
+
 /* ---------- Project photo gallery ---------- */
 .project-gallery {
   display: grid;
